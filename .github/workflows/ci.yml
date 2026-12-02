@@ -20,6 +20,9 @@ jobs:
       - run: bash scripts/agent-check.sh
 
   test:
+    permissions:
+      id-token: write
+      contents: read
     name: Test with Node ${{ matrix.node-version }} and reflect-metadata ${{ matrix.reflect-metadata-version }}
     runs-on: ubuntu-latest
 
@@ -29,8 +32,6 @@ jobs:
         reflect-metadata-version: ["0.1.14", "0.2"] # Test 0.1.14 and latest 0.2.x
 
     env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +62,15 @@ jobs:
       - name: Create empty .env file
         run: touch .env
       - name: Run tests
-        run: npm run test
+        env:
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.OPENAI_IDENTITY_PROVIDER_ID || '' }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.OPENAI_SERVICE_ACCOUNT_ID || '' }}
+          OPENAI_API_KEY: ${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.OPENAI_IDENTITY_PROVIDER_ID && vars.OPENAI_SERVICE_ACCOUNT_ID) && secrets.OPENAI_API_KEY || '' }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_FEDERATION_RULE_ID || '' }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_ORGANIZATION_ID || '' }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_SERVICE_ACCOUNT_ID || '' }}
+          ANTHROPIC_WORKSPACE_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_WORKSPACE_ID || '' }}
+          ANTHROPIC_API_KEY: ${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_FEDERATION_RULE_ID && vars.ANTHROPIC_ORGANIZATION_ID) && secrets.ANTHROPIC_API_KEY || '' }}
+        run: node .github/run-provider-tests.cjs
       - name: Build
         run: npm run build
