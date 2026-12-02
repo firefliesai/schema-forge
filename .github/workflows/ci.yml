@@ -21,7 +21,6 @@ jobs:
 
   test:
     permissions:
-      id-token: write
       contents: read
     name: Test with Node ${{ matrix.node-version }} and reflect-metadata ${{ matrix.reflect-metadata-version }}
     runs-on: ubuntu-latest
@@ -31,8 +30,6 @@ jobs:
         node-version: ["26.13.1"]
         reflect-metadata-version: ["0.1.14", "0.2"] # Test 0.1.14 and latest 0.2.x
 
-    env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - name: Use Node.js ${{ matrix.node-version }}
@@ -41,15 +38,15 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Install specific reflect-metadata version
         run: |
           if [[ "${{ matrix.reflect-metadata-version }}" == "0.2" ]]; then
             echo "Installing latest 0.2.x version of reflect-metadata"
-            npm install reflect-metadata@^0.2.0
+            npm install --ignore-scripts reflect-metadata@^0.2.0
           else
             echo "Installing reflect-metadata ${{ matrix.reflect-metadata-version }}"
-            npm install reflect-metadata@${{ matrix.reflect-metadata-version }}
+            npm install --ignore-scripts reflect-metadata@${{ matrix.reflect-metadata-version }}
           fi
       - name: Verify reflect-metadata version
         run: npm list reflect-metadata
@@ -61,16 +58,7 @@ jobs:
         run: npm run typecheck
       - name: Create empty .env file
         run: touch .env
-      - name: Run tests
-        env:
-          OPENAI_IDENTITY_PROVIDER_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.OPENAI_IDENTITY_PROVIDER_ID || '' }}
-          OPENAI_SERVICE_ACCOUNT_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.OPENAI_SERVICE_ACCOUNT_ID || '' }}
-          OPENAI_API_KEY: ${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.OPENAI_IDENTITY_PROVIDER_ID && vars.OPENAI_SERVICE_ACCOUNT_ID) && secrets.OPENAI_API_KEY || '' }}
-          ANTHROPIC_FEDERATION_RULE_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_FEDERATION_RULE_ID || '' }}
-          ANTHROPIC_ORGANIZATION_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_ORGANIZATION_ID || '' }}
-          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_SERVICE_ACCOUNT_ID || '' }}
-          ANTHROPIC_WORKSPACE_ID: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_WORKSPACE_ID || '' }}
-          ANTHROPIC_API_KEY: ${{ !((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') && vars.ANTHROPIC_FEDERATION_RULE_ID && vars.ANTHROPIC_ORGANIZATION_ID) && secrets.ANTHROPIC_API_KEY || '' }}
-        run: node .github/run-provider-tests.cjs
+      - name: Run offline tests
+        run: npm run test:offline
       - name: Build
         run: npm run build

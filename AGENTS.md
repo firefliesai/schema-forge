@@ -36,8 +36,8 @@ Node 26.13.1 matches CI. Run commands at the repository root.
 | Lint | `npm run lint` |
 | Check formatting | `npm run format:check` |
 | Typecheck including specs | `npm run typecheck` |
-| Offline tests | `touch .env && npm run jest -- --runInBand --testPathIgnorePatterns='llm-tool.spec.ts\|llm-schema-v3.spec.ts\|node_modules\|dist'` |
-| Full tests with provider credentials | `touch .env && npm test` |
+| Offline tests (CI and publish) | `touch .env && npm run test:offline` |
+| Live provider tests | `touch .env && npm run test:live`, or manually dispatch **Live provider tests** on `main` or `develop` |
 | Agent infrastructure | `bash scripts/agent-check.sh` |
 | Verify a change | Follow `.agents/skills/verify-schema-forge/SKILL.md` |
 
