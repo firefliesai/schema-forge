@@ -8,11 +8,11 @@ on:
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
     env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -20,10 +20,11 @@ jobs:
         with:
           node-version: '26.13.1'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Create empty .env file
         run: touch .env
-      - run: npm test
+      - name: Run offline tests
+        run: npm run test:offline
       - run: npm run build
 
       - name: Create .npmrc file for GitHub Package Registry

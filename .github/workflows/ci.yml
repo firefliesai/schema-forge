@@ -20,6 +20,8 @@ jobs:
       - run: bash scripts/agent-check.sh
 
   test:
+    permissions:
+      contents: read
     name: Test with Node ${{ matrix.node-version }} and reflect-metadata ${{ matrix.reflect-metadata-version }}
     runs-on: ubuntu-latest
 
@@ -28,10 +30,6 @@ jobs:
         node-version: ["26.13.1"]
         reflect-metadata-version: ["0.1.14", "0.2"] # Test 0.1.14 and latest 0.2.x
 
-    env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - name: Use Node.js ${{ matrix.node-version }}
@@ -40,15 +38,15 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Install specific reflect-metadata version
         run: |
           if [[ "${{ matrix.reflect-metadata-version }}" == "0.2" ]]; then
             echo "Installing latest 0.2.x version of reflect-metadata"
-            npm install reflect-metadata@^0.2.0
+            npm install --ignore-scripts reflect-metadata@^0.2.0
           else
             echo "Installing reflect-metadata ${{ matrix.reflect-metadata-version }}"
-            npm install reflect-metadata@${{ matrix.reflect-metadata-version }}
+            npm install --ignore-scripts reflect-metadata@${{ matrix.reflect-metadata-version }}
           fi
       - name: Verify reflect-metadata version
         run: npm list reflect-metadata
@@ -60,7 +58,7 @@ jobs:
         run: npm run typecheck
       - name: Create empty .env file
         run: touch .env
-      - name: Run tests
-        run: npm run test
+      - name: Run offline tests
+        run: npm run test:offline
       - name: Build
         run: npm run build
