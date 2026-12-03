@@ -11,7 +11,7 @@ try {
   const file = fs.realpathSync(path.resolve(root, input.tool_input.file_path));
   const rel = path.relative(root, file);
   if (!rel.startsWith("src" + path.sep) || !rel.endsWith(".ts")) process.exit(0);
-  const prettier = path.join(root, "node_modules/.bin/prettier");
-  cp.execFileSync(prettier, ["--write", "--log-level", "silent", "--", file], {cwd: root, stdio: "ignore", timeout: 15000});
+  const oxfmt = path.join(root, "node_modules/.bin/oxfmt");
+  cp.execFileSync(oxfmt, ["--write", "--", file], {cwd: root, stdio: "ignore", timeout: 15000});
 } catch {}
 ' "$root" || true

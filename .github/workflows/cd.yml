@@ -12,25 +12,24 @@ jobs:
       contents: read
       packages: write
     runs-on: ubuntu-latest
-    env:
-      GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '26.13.1'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm ci --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        env:
+          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Create empty .env file
         run: touch .env
       - name: Run offline tests
-        run: npm run test:offline
-      - run: npm run build
-
-      - name: Create .npmrc file for GitHub Package Registry
-        run: |
-          echo "@firefliesai:registry=https://npm.pkg.github.com" > .npmrc
-          echo "//npm.pkg.github.com/:_authToken=${GTP_TOKEN}" >> .npmrc
+        run: pnpm test:offline
+      - run: pnpm build
 
       - name: Publish Package to GitHub Package Registry
         run: |
@@ -65,12 +64,11 @@ jobs:
             fi
           fi
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
 
       - name: Publish to NPM
         run: |
           rm -f .npmrc
-          echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > .npmrc
 
           # Read version from package.json
           VERSION=$(node -p "require('./package.json').version")

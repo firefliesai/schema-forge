@@ -16,7 +16,7 @@ const jestConfig: JestConfigWithTsJest = {
   testMatch: ['**/*.spec.ts'],
   testPathIgnorePatterns: ['node_modules', 'dist'],
   transform: {
-    '^.+\\.(t|j)s$': 'ts-jest',
+    '^.+\\.(t|j)s$': ['ts-jest', { tsconfig: { isolatedModules: true } }],
   },
   collectCoverageFrom: ['**/*.(t|j)s'],
   coverageDirectory: '../coverage',
