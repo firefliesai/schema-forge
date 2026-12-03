@@ -951,4 +951,4 @@ touch .env && pnpm test:offline
 pnpm build
 ```
 
-Fork pull requests don't run on the private CI runners. A maintainer must run CI from a branch in this repository.
+Fork pull requests cannot access the token needed to install the private lint config. A maintainer must run CI from a branch in this repository.

@@ -12,7 +12,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
-    runs-on: gce-spot-arm-2
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
@@ -32,7 +32,7 @@ jobs:
     permissions:
       contents: read
     name: Test with Node ${{ matrix.node-version }} and reflect-metadata ${{ matrix.reflect-metadata-version }}
-    runs-on: gce-spot-arm-2
+    runs-on: ubuntu-latest
 
     strategy:
       matrix:
