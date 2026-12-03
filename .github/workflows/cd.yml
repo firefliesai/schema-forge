@@ -23,7 +23,7 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: pnpm install --frozen-lockfile --ignore-scripts
         env:
-          GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Create empty .env file
         run: touch .env

@@ -12,6 +12,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
+      packages: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,7 +24,7 @@ jobs:
           node-version: '26.13.1'
       - run: pnpm install --frozen-lockfile --ignore-scripts
         env:
-          GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - run: bash scripts/agent-check.sh
 
@@ -31,6 +32,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
+      packages: read
     name: Test with Node ${{ matrix.node-version }} and reflect-metadata ${{ matrix.reflect-metadata-version }}
     runs-on: ubuntu-latest
 
@@ -51,7 +53,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
         env:
-          GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Install specific reflect-metadata version
         run: |
@@ -63,7 +65,7 @@ jobs:
             pnpm add -D --ignore-scripts reflect-metadata@${{ matrix.reflect-metadata-version }}
           fi
         env:
-          GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Verify reflect-metadata version
         run: pnpm list reflect-metadata
