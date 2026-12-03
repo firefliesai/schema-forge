@@ -209,6 +209,7 @@ describe('LLM Tool Call and Structured Output Tests', () => {
     const responseFormat = classToOpenAIResponseApiTextSchema(CapitalTool, {
       forStructuredOutput: true,
     });
+    if (!responseFormat.name) throw new Error('Structured output format must have a name');
 
     const response = await openai.responses.create({
       model: 'gpt-4o-mini',
@@ -216,7 +217,7 @@ describe('LLM Tool Call and Structured Output Tests', () => {
       instructions: 'You are a helpful assistant',
       input: userMessage,
       text: {
-        format: responseFormat,
+        format: { ...responseFormat, name: responseFormat.name },
       },
     });
 

@@ -1,6 +1,7 @@
 {
   "name": "@firefliesai/schema-forge",
   "version": "3.0.0",
+  "packageManager": "pnpm@12.25.1",
   "main": "dist/lib/index.js",
   "types": "dist/lib/index.d.ts",
   "exports": {
@@ -17,19 +18,19 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "npm run jest",
-    "test:offline": "npm run jest -- --runInBand --testPathIgnorePatterns='llm-tool.spec.ts|llm-schema-v3.spec.ts|node_modules|dist'",
-    "test:live": "npm run jest -- --runInBand --runTestsByPath src/llm-tool.spec.ts src/llm-schema-v3.spec.ts",
+    "test": "pnpm jest",
+    "test:offline": "pnpm jest --runInBand --testPathIgnorePatterns='llm-tool.spec.ts|llm-schema-v3.spec.ts|node_modules|dist'",
+    "test:live": "pnpm jest --runInBand --runTestsByPath src/llm-tool.spec.ts src/llm-schema-v3.spec.ts",
     "jest": "env-cmd jest",
     "jest:u": "env-cmd jest -u",
     "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "eslint \"src/**/*.ts\"",
-    "lint:fix": "eslint \"src/**/*.ts\" --fix",
-    "format": "prettier --write \"src/**/*.ts\"",
-    "format:check": "prettier --check \"src/**/*.ts\"",
-    "check": "npm run lint && npm run format:check",
-    "fix": "npm run lint:fix && npm run format"
+    "typecheck": "tsrs --noEmit -p tsconfig.json",
+    "lint": "oxlint src",
+    "lint:fix": "oxlint --fix src",
+    "format": "oxfmt --write src",
+    "format:check": "oxfmt --check src",
+    "check": "pnpm lint && pnpm format:check",
+    "fix": "pnpm lint:fix && pnpm format"
   },
   "author": {
     "name": "Fireflies.ai",
@@ -77,24 +78,26 @@
   "description": "Transform TypeScript classes into JSON Schema definitions with automatic support for OpenAI, Anthropic, and Google Gemini function calling (tool) formats",
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "@firefliesai/shared-libs.oxlint-config": "^0.0.12",
     "@google/genai": "^0.6.0",
     "@google/generative-ai": "^0.24.0",
     "@types/jest": "^29.5.14",
+    "@types/lodash": "^4.17.28",
+    "@types/node": "^26.6.10",
     "@types/reflect-metadata": "^0.0.5",
     "class-validator": "^0.14.3",
     "env-cmd": "^10.1.0",
-    "eslint": "^9.22.0",
-    "eslint-config-prettier": "^10.1.1",
-    "eslint-plugin-prettier": "^5.2.3",
     "jest": "^29.7.0",
     "lodash": "^4.17.21",
     "openai": "^4.89.0",
-    "prettier": "^3.5.3",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "reflect-metadata": "^0.2.2",
     "ts-jest": "^29.2.6",
     "ts-node": "^10.9.2",
-    "typescript": "^5.8.2",
-    "typescript-eslint": "^8.27.0"
+    "tsrs": "7.1.0-beta.tsrs7",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "class-validator": "^0.14.0 || ^0.15.0",

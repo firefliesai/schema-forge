@@ -939,3 +939,16 @@ This section is for contributors and for readers who want to know why the rules 
 ## Contributing
 
 Contributions are welcome. Please open an issue or a pull request on [GitHub](https://github.com/firefliesai/schema-forge).
+
+To work on the source, use Node 26.13.1 and the pnpm version pinned in `package.json`.
+Set `GTP_TOKEN` to a GitHub Packages token with read access to the shared lint config, then run:
+
+```bash
+PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile --ignore-scripts
+pnpm check
+pnpm typecheck
+touch .env && pnpm test:offline
+pnpm build
+```
+
+Fork pull requests don't run on the private CI runners. A maintainer must run CI from a branch in this repository.

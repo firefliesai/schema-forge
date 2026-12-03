@@ -9,18 +9,22 @@ permissions:
 jobs:
   test:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
-    runs-on: ubuntu-latest
+    runs-on: gce-spot-arm-2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '26.13.1'
-          cache: npm
-      - run: npm ci --ignore-scripts
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        env:
+          GTP_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - run: touch .env
-      - run: npm run test:live
+      - run: pnpm test:live
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

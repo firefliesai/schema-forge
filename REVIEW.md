@@ -11,7 +11,7 @@ an assumption about a provider. Flag the following.
 - A changed emitted schema, error contract or option default missing from
   `CHANGELOG.md` and consumer documentation in `README.md`.
 - Release version changes inconsistent between `package.json` and
-  `package-lock.json`. Maintenance-only changes need not bump a version.
+  `pnpm-lock.yaml`. Maintenance-only changes need not bump a version.
 
 ## Metadata and resolution
 

@@ -104,9 +104,7 @@ export interface PropertyOptions extends BaseSchemaProperty, SchemaConstraints, 
 }
 
 export interface JSONSchemaProperty
-  extends BaseSchemaProperty,
-    SchemaConstraints,
-    SchemaPassThrough {
+  extends BaseSchemaProperty, SchemaConstraints, SchemaPassThrough {
   /** Absent when the property is described by `anyOf` / `oneOf` / `allOf`. */
   type?: JSONSchemaTypeName | JSONSchemaTypeName[];
   additionalProperties?: boolean;
