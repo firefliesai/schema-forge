@@ -16,8 +16,14 @@ test "$(cat "$PNPM_CALL")" = '.npmrc install --frozen-lockfile --ignore-scripts'
 rm "$PNPM_CALL"
 mkdir "$fixture/project/node_modules"
 CLAUDE_CODE_REMOTE=true bash "$hook" > /dev/null
+test "$(cat "$PNPM_CALL")" = '.npmrc install --frozen-lockfile --ignore-scripts'
+rm "$PNPM_CALL"
+mkdir "$fixture/project/node_modules/.bin"
+ln -s "$fixture/bin/pnpm" "$fixture/project/node_modules/.bin/oxfmt"
+CLAUDE_CODE_REMOTE=true bash "$hook" > /dev/null
 test ! -e "$PNPM_CALL"
-rmdir "$fixture/project/node_modules"
+rm "$fixture/project/node_modules/.bin/oxfmt"
+rmdir "$fixture/project/node_modules/.bin" "$fixture/project/node_modules"
 CI=true CLAUDE_CODE_REMOTE=true bash "$hook"
 test ! -e "$PNPM_CALL"
 if PNPM_EXIT=1 CLAUDE_CODE_REMOTE=true bash "$hook" > "$fixture/out" 2>&1; then exit 1; fi
@@ -25,5 +31,5 @@ node -e 'if (!require("fs").readFileSync(process.argv[1], "utf8").includes("NOT 
 rm "$PNPM_CALL"
 ln -s "$fixture/missing" "$fixture/project/node_modules"
 CLAUDE_CODE_REMOTE=true bash "$hook" > /dev/null
-test ! -e "$PNPM_CALL"
+test "$(cat "$PNPM_CALL")" = '.npmrc install --frozen-lockfile --ignore-scripts'
 echo 'session-start self-test passed'

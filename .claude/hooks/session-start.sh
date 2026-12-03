@@ -3,7 +3,7 @@ set -eu
 cd "${CLAUDE_PROJECT_DIR:-$(pwd)}"
 [ -f package.json ] || exit 0
 [ -z "${CI:-}" ] || exit 0
-if [ ! -e node_modules ] && [ ! -L node_modules ]; then
+if [ ! -x node_modules/.bin/oxfmt ]; then
   if [ "${CLAUDE_CODE_REMOTE:-}" = true ]; then
     if ! PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile --ignore-scripts; then
       echo 'Dependencies NOT ready: pnpm install failed.' >&2
