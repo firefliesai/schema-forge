@@ -144,7 +144,6 @@ const emittedWarnings = new Set<string>();
 export function warnOnce(message: string): void {
   if (emittedWarnings.has(message)) return;
   emittedWarnings.add(message);
-  // eslint-disable-next-line no-console -- warnings are the library's only output channel
   console.warn(`[schema-forge] ${message}`);
 }
 

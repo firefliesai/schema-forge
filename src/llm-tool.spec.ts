@@ -6,6 +6,7 @@ import { GoogleGenAI } from '@google/genai';
 /** old Google AI Studio API which supports Gemini Developer API.*/
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import OpenAI from 'openai';
+import { describe, expect, it, vi } from 'vitest';
 
 import { GameCharacterV2 } from './fixture/complex-class.tool.dto';
 import { MathToolDto } from './fixture/math.tool.dto';
@@ -54,7 +55,7 @@ const anthropic = new Anthropic();
 const gemini = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const geminiOldApi = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-jest.setTimeout(60 * 1000);
+vi.setConfig({ testTimeout: 60_000 });
 
 describe('LLM Tool Call and Structured Output Tests', () => {
   it('OpenAI (Chat Completions API) - Function calling with JSON Schema', async () => {

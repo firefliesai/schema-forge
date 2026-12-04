@@ -21,7 +21,8 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: '26.13.1'
+          node-version-file: .nvmrc
+          cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
         env:
           GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,7 +39,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: ["26.13.1"]
+        node-version: ["26.14.0"]
         reflect-metadata-version: ["0.1.14", "0.2"] # Test 0.1.14 and latest 0.2.x
 
     steps:
@@ -46,10 +47,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version-file: .nvmrc
+          cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
         env:
@@ -57,14 +58,15 @@ jobs:
           PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Install specific reflect-metadata version
         run: |
-          if [[ "${{ matrix.reflect-metadata-version }}" == "0.2" ]]; then
+          if [[ "$REFLECT_METADATA_VERSION" == "0.2" ]]; then
             echo "Installing latest 0.2.x version of reflect-metadata"
             pnpm add -D --ignore-scripts reflect-metadata@^0.2.0
           else
-            echo "Installing reflect-metadata ${{ matrix.reflect-metadata-version }}"
-            pnpm add -D --ignore-scripts reflect-metadata@${{ matrix.reflect-metadata-version }}
+            echo "Installing reflect-metadata $REFLECT_METADATA_VERSION"
+            pnpm add -D --ignore-scripts "reflect-metadata@$REFLECT_METADATA_VERSION"
           fi
         env:
+          REFLECT_METADATA_VERSION: ${{ matrix.reflect-metadata-version }}
           GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Verify reflect-metadata version
@@ -75,8 +77,6 @@ jobs:
         run: pnpm format:check
       - name: Typecheck source and specs
         run: pnpm typecheck
-      - name: Create empty .env file
-        run: touch .env
       - name: Run offline tests
         run: pnpm test:offline
       - name: Build

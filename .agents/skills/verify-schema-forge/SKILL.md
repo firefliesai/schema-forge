@@ -10,18 +10,17 @@ Run from the repository root after reading AGENTS.md.
 ## Offline checks
 
 ```bash
-PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile --ignore-scripts
+PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile
 bash scripts/agent-check.sh
 pnpm lint
 pnpm format:check
 pnpm typecheck
-touch .env
 pnpm test:offline
 pnpm build
 ```
 
-An empty .env satisfies env-cmd. This command excludes both live provider
-suites before module loading. The remaining suites need no API keys.
+The offline command excludes both live provider suites before module loading.
+It needs no `.env` file or API keys.
 
 ## Built-package smoke test
 
@@ -46,10 +45,10 @@ NODE
 - Resolution changes need assertions for repeated generation, inheritance,
   option copying, overrides and errors in the relevant offline spec.
 - Expected schema changes may alter snapshots. Use a specific test path with
-  `pnpm jest:u --runInBand src/schema-forge.spec.ts`, then inspect the diff.
+  `pnpm test:update src/schema-forge.spec.ts`, then inspect the diff.
   A regenerated snapshot is not an independent assertion of correctness.
 - Changes to provider adapters or strict policies need relevant real API checks
-  with provisioned credentials. `touch .env && pnpm test:live` runs the live suites.
+  with provisioned credentials. `pnpm test:live` runs the live suites.
   The live suites require OPENAI_API_KEY, ANTHROPIC_API_KEY and GEMINI_API_KEY
   and may incur charges. Never add credentials to tracked files or logs.
 - CI also exercises both supported reflect-metadata families. For metadata

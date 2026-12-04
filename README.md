@@ -136,7 +136,7 @@ Pass `tool` in the `tools` list of an OpenAI request. When the model calls the t
 ## 2. Install and set up
 
 ```bash
-npm install @firefliesai/schema-forge reflect-metadata
+pnpm add @firefliesai/schema-forge reflect-metadata
 ```
 
 | Package | Needed? | Version | Why |
@@ -146,7 +146,7 @@ npm install @firefliesai/schema-forge reflect-metadata
 
 Some package managers do not install peer dependencies on their own; the command above installs `reflect-metadata` explicitly for that reason.
 
-**Install a single copy of Schema Forge.** Each installed copy keeps its own metadata, so a property declared through one copy is invisible to another. If a library you use depends on a different version of `@firefliesai/schema-forge`, deduplicate it or force one version (npm `overrides`, pnpm `overrides`, yarn `resolutions`). When a property was declared only through the other copy, Schema Forge throws instead of leaving it out ([section 8](#8-errors-and-warnings)).
+**Install a single copy of Schema Forge.** Each installed copy keeps its own metadata, so a property declared through one copy is invisible to another. If a library you use depends on a different version of `@firefliesai/schema-forge`, deduplicate it or use pnpm `overrides` to force one version. When a property was declared only through the other copy, Schema Forge throws instead of leaving it out ([section 8](#8-errors-and-warnings)).
 
 **TypeScript settings.** Turn on both options in `tsconfig.json`:
 
@@ -940,14 +940,14 @@ This section is for contributors and for readers who want to know why the rules 
 
 Contributions are welcome. Please open an issue or a pull request on [GitHub](https://github.com/firefliesai/schema-forge).
 
-To work on the source, use Node 26.13.1 and the pnpm version pinned in `package.json`.
+To work on the source, use the Node version pinned in `.nvmrc` and the pnpm version pinned in `package.json`.
 Set `GTP_TOKEN` to a GitHub Packages token with read access to the shared lint config, then run:
 
 ```bash
-PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile --ignore-scripts
+PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile
 pnpm check
 pnpm typecheck
-touch .env && pnpm test:offline
+pnpm test:offline
 pnpm build
 ```
 

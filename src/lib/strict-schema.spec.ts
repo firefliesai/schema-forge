@@ -5,6 +5,7 @@
 import 'reflect-metadata';
 
 import { ArrayMaxSize, ArrayMinSize, IsUrl, Max, MaxLength, Min } from 'class-validator';
+import { describe, expect, it } from 'vitest';
 
 import {
   classToAnthropicTool,

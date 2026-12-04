@@ -1,4 +1,5 @@
 {
   "extends": "./tsconfig.json",
+  "compilerOptions": { "module": "node16" },
   "exclude": ["node_modules/**", "src/**/*.spec.ts", "src/fixture/**"]
 }
