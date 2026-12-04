@@ -1,6 +1,8 @@
 import 'reflect-metadata';
 
+import { ArrayMaxSize, ArrayMinSize, Max, Min } from 'class-validator';
 import { isEqual } from 'lodash';
+import { describe, expect, it } from 'vitest';
 
 import {
   FirstLevelDto,
@@ -405,23 +407,6 @@ describe('schema-forge test', () => {
   });
 
   it('12 class-validator array integration: array constraints and each:true merge', () => {
-    // Dynamic import to avoid test failure when class-validator is not installed
-    let ArrayMinSize: (min: number, options?: any) => PropertyDecorator;
-    let ArrayMaxSize: (max: number, options?: any) => PropertyDecorator;
-    let Min: (min: number, options?: any) => PropertyDecorator;
-    let Max: (max: number, options?: any) => PropertyDecorator;
-
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const cv = require('class-validator');
-      ArrayMinSize = cv.ArrayMinSize;
-      ArrayMaxSize = cv.ArrayMaxSize;
-      Min = cv.Min;
-      Max = cv.Max;
-    } catch {
-      return; // Skip if class-validator not available
-    }
-
     class ArrayIntegrationDto {
       @ArrayMinSize(1)
       @ArrayMaxSize(5)

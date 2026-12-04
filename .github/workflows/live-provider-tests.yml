@@ -18,12 +18,12 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: '26.13.1'
+          node-version-file: .nvmrc
+          cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
         env:
           GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
-      - run: touch .env
       - run: pnpm test:live
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

@@ -24,6 +24,7 @@ import {
   MinLength,
 } from 'class-validator';
 import OpenAI from 'openai';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   classToAnthropicTool,
@@ -89,7 +90,7 @@ const anthropic = new Anthropic();
 const gemini = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const geminiOldApi = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-jest.setTimeout(90 * 1000);
+vi.setConfig({ testTimeout: 90_000 });
 
 describe('LLM providers accept 3.0.0 schema shapes', () => {
   it('OpenAI (Chat Completions API) - strict tool (forStructuredOutput)', async () => {

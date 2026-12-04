@@ -27,26 +27,25 @@ structured-output formats. It generates schemas, not runtime validators or API c
 
 ## Commands
 
-Node 26.13.1 matches CI. Run commands at the repository root.
+Use the Node version pinned in `.nvmrc`. Run commands at the repository root.
 Set `GTP_TOKEN` to a GitHub Packages token with read access to the shared lint config before installing.
 
 | Task | Command |
 | --- | --- |
-| Install | `PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile --ignore-scripts` |
+| Install | `PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile` |
 | Build published output | `pnpm build` |
 | Lint | `pnpm lint` |
 | Check formatting | `pnpm format:check` |
 | Typecheck including specs | `pnpm typecheck` |
-| Offline tests (CI and publish) | `touch .env && pnpm test:offline` |
-| Live provider tests | `touch .env && pnpm test:live`, or manually dispatch **Live provider tests** on `main` or `develop` |
+| Offline tests (CI and publish) | `pnpm test` or `pnpm test:offline` |
+| Live provider tests | `pnpm test:live`, or manually dispatch **Live provider tests** on `main` or `develop` |
 | Agent infrastructure | `bash scripts/agent-check.sh` |
 | Verify a change | Follow `.agents/skills/verify-schema-forge/SKILL.md` |
 
-The test wrapper reads `.env` through env-cmd, even for offline tests. An empty
-file suffices for offline runs. The two excluded suites instantiate provider
-clients at module load and make real network calls. They need OPENAI_API_KEY,
-ANTHROPIC_API_KEY and GEMINI_API_KEY; they can incur costs. All other specs run
-offline, including README compilation and provider-shape assertions.
+Only the live run loads an optional `.env` file. The two live suites instantiate
+provider clients at module load and make real network calls. They need
+OPENAI_API_KEY, ANTHROPIC_API_KEY and GEMINI_API_KEY; they can incur costs.
+All other specs run offline, including README compilation and provider-shape assertions.
 The formatting scripts cover source TypeScript only, not Markdown or JSON.
 
 ## Rules
@@ -62,7 +61,7 @@ The formatting scripts cover source TypeScript only, not Markdown or JSON.
 - Never mutate caller options, inherited metadata or prior generation results.
   Recent fixes isolate updates and array items so later calls cannot corrupt them.
   Enforced by: `src/lib/resolve.spec.ts` in CI.
-- Always review snapshot diffs after `pnpm jest:u --runInBand` with an
+- Always review snapshot diffs after `pnpm test:update` with an
   explicit test path. Snapshot updates record output changes, not proof of correctness.
   Enforced by: review of `src/__snapshots__/schema-forge.spec.ts.snap`.
 - Always describe consumer-visible changes in `CHANGELOG.md`; coordinate release

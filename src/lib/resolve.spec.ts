@@ -24,6 +24,7 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 
 import {
   addSchemaProperty,
@@ -43,10 +44,10 @@ enum Color {
 }
 
 describe('3.0.0 schema resolution', () => {
-  let warn: jest.SpyInstance;
+  let warn: MockInstance<typeof console.warn>;
 
   beforeEach(() => {
-    warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
 
   afterEach(() => {

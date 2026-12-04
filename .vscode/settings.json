@@ -5,9 +5,5 @@
     "source.fixAll.oxc": "explicit",
     "source.organizeImports": "always"
   },
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "jest.autoRun": {
-    "watch": false,
-    "jest.runAllTestsFirst": false
-  },
+  "typescript.tsdk": "node_modules/typescript/lib"
 }

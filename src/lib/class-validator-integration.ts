@@ -131,8 +131,7 @@ function getClassValidatorMetadataStorage(): any | null {
 
   try {
     // Prefer getMetadataStorage() if class-validator is loaded - ensures same instance
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const cv = require('class-validator');
+    const cv = module.require('class-validator');
     if (typeof cv.getMetadataStorage === 'function') {
       return cv.getMetadataStorage();
     }

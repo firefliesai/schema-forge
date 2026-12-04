@@ -12,8 +12,12 @@
 import 'reflect-metadata';
 
 import * as fs from 'fs';
+import { createRequire } from 'node:module';
 import * as path from 'path';
 import * as ts from 'typescript';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+import * as schemaForge from './schema-forge';
 
 const README = path.join(__dirname, '..', 'README.md');
 /** Not written to disk: the compiler host serves it, so imports resolve from `src/`. */
@@ -25,6 +29,7 @@ const CONTINUED = `declare const openai: OpenAI;
 declare const anthropic: Anthropic;
 declare const gemini: GoogleGenAI;
 declare const prompt: string;
+declare const expect: typeof import('vitest').expect;
 `;
 
 interface Example {
@@ -215,7 +220,7 @@ function compile(source: string): { diagnostics: ts.Diagnostic[]; js: string } {
     module: ts.ModuleKind.Node16,
     esModuleInterop: true,
     skipLibCheck: true,
-    types: ['jest', 'node'],
+    types: ['node'],
   };
   const host = ts.createCompilerHost(options);
   const getSourceFile = host.getSourceFile.bind(host);
@@ -288,10 +293,8 @@ describe('README examples', () => {
 
   it('print the results their comments show', () => {
     const module = { exports: {} as Record<string, (out: unknown[][]) => void> };
-    // Jest's own require, so the examples share this spec's instance of the package
-    const load = (id: string) =>
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      id === './schema-forge' ? require('./schema-forge') : require(id);
+    const loadDependency = createRequire(MODULE_PATH);
+    const load = (id: string) => (id === './schema-forge' ? schemaForge : loadDependency(id));
     new Function('require', 'module', 'exports', 'expect', compiled.js)(
       load,
       module,

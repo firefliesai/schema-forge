@@ -42,7 +42,7 @@
 | `src/llm-tool.spec.ts` | Live provider tools and structured outputs |
 | `src/llm-schema-v3.spec.ts` | Live schema shapes and strict-keyword acceptance |
 
-`jest.config.ts` discovers all spec files. `tsconfig.json` includes specs;
+`vitest.config.mts` runs offline specs by default and selects the provider specs in live mode. `tsconfig.json` includes specs;
 `tsconfig.build.json` excludes them from published output. See `AGENTS.md` for
 offline and credentialed commands. SDK type acceptance alone does not prove
 that a provider accepts the wire schema.
