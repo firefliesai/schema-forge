@@ -29,8 +29,7 @@
     "format": "oxfmt --write src",
     "format:check": "oxfmt --check src",
     "check": "pnpm lint && pnpm format:check",
-    "fix": "pnpm lint:fix && pnpm format",
-    "prepare": "lefthook install"
+    "fix": "pnpm lint:fix && pnpm format"
   },
   "author": {
     "name": "Fireflies.ai",
@@ -85,7 +84,6 @@
     "@types/node": "^26.6.10",
     "@types/reflect-metadata": "^0.0.5",
     "class-validator": "^0.14.3",
-    "lefthook": "^2.2.4",
     "lodash": "^4.17.21",
     "openai": "^4.89.0",
     "oxfmt": "^0.81.0",

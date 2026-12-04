@@ -136,7 +136,7 @@ Pass `tool` in the `tools` list of an OpenAI request. When the model calls the t
 ## 2. Install and set up
 
 ```bash
-pnpm add @firefliesai/schema-forge reflect-metadata
+npm install @firefliesai/schema-forge reflect-metadata
 ```
 
 | Package | Needed? | Version | Why |
