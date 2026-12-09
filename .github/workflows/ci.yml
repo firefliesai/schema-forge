@@ -39,7 +39,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: ["26.14.0"]
+        node-version: ["26.15.0"]
         reflect-metadata-version: ["0.1.14", "0.2"] # Test 0.1.14 and latest 0.2.x
 
     steps:
