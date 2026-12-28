@@ -1,0 +1,38 @@
+name: Setup Node dependencies
+description: Install pnpm, Node and the locked dependencies. Only push runs write the pnpm store cache.
+
+inputs:
+  cache:
+    description: Restore the pnpm store cache, and save it on push.
+    default: 'true'
+  registry-url:
+    description: Passed to actions/setup-node.
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        registry-url: ${{ inputs.registry-url }}
+        package-manager-cache: false
+    - id: store
+      if: inputs.cache == 'true'
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+    - id: restore
+      if: inputs.cache == 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ steps.store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+    - shell: bash
+      run: pnpm install --frozen-lockfile --ignore-scripts
+    - if: inputs.cache == 'true' && github.event_name == 'push' && steps.restore.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      continue-on-error: true
+      with:
+        path: ${{ steps.store.outputs.path }}
+        key: ${{ steps.restore.outputs.cache-primary-key }}
