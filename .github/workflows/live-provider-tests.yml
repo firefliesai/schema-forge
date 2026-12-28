@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
   test:
@@ -21,9 +20,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
-        env:
-          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - run: pnpm test:live
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

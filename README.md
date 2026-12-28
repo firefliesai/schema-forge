@@ -941,14 +941,14 @@ This section is for contributors and for readers who want to know why the rules 
 Contributions are welcome. Please open an issue or a pull request on [GitHub](https://github.com/firefliesai/schema-forge).
 
 To work on the source, use the Node version pinned in `.nvmrc` and the pnpm version pinned in `package.json`.
-Set `GTP_TOKEN` to a GitHub Packages token with read access to the shared lint config, then run:
+Then run:
 
 ```bash
-PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile
 pnpm check
 pnpm typecheck
 pnpm test:offline
 pnpm build
 ```
 
-Fork pull requests cannot access the token needed to install the private lint config. A maintainer must run CI from a branch in this repository.
+CI is skipped for fork pull requests. A maintainer must run CI from a branch in this repository.

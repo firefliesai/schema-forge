@@ -89,7 +89,10 @@ function parseExpected(lines: string[], readmeLine: number): unknown {
   try {
     return new Function(`return (${text});`)();
   } catch (error) {
-    throw new Error(`README line ${readmeLine}: cannot read the expected result: ${error}`);
+    throw Object.assign(
+      new Error(`README line ${readmeLine}: cannot read the expected result: ${error}`),
+      { cause: error },
+    );
   }
 }
 

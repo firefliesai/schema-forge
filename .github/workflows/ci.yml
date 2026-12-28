@@ -12,7 +12,6 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
-      packages: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -24,16 +23,12 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
-        env:
-          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - run: bash scripts/agent-check.sh
 
   test:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
-      packages: read
     name: Test with Node ${{ matrix.node-version }} and reflect-metadata ${{ matrix.reflect-metadata-version }}
     runs-on: ubuntu-latest
 
@@ -53,9 +48,6 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
-        env:
-          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Install specific reflect-metadata version
         run: |
           if [[ "$REFLECT_METADATA_VERSION" == "0.2" ]]; then
@@ -67,8 +59,6 @@ jobs:
           fi
         env:
           REFLECT_METADATA_VERSION: ${{ matrix.reflect-metadata-version }}
-          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Verify reflect-metadata version
         run: pnpm list reflect-metadata
       - name: Run linting

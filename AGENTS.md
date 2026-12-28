@@ -28,11 +28,11 @@ structured-output formats. It generates schemas, not runtime validators or API c
 ## Commands
 
 Use the Node version pinned in `.nvmrc`. Run commands at the repository root.
-Set `GTP_TOKEN` to a GitHub Packages token with read access to the shared lint config before installing.
+Installing needs no token; all dependencies come from the public npm registry.
 
 | Task | Command |
 | --- | --- |
-| Install | `PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile` |
+| Install | `pnpm install --frozen-lockfile` |
 | Build published output | `pnpm build` |
 | Lint | `pnpm lint` |
 | Check formatting | `pnpm format:check` |
