@@ -5,12 +5,12 @@ cd "${CLAUDE_PROJECT_DIR:-$(pwd)}"
 [ -z "${CI:-}" ] || exit 0
 if [ ! -x node_modules/.bin/oxfmt ]; then
   if [ "${CLAUDE_CODE_REMOTE:-}" = true ]; then
-    if ! PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile --ignore-scripts; then
+    if ! pnpm install --frozen-lockfile --ignore-scripts; then
       echo 'Dependencies NOT ready: pnpm install failed.' >&2
       exit 1
     fi
   else
-    echo 'Dependencies missing. Run PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile --ignore-scripts.'
+    echo 'Dependencies missing. Run pnpm install --frozen-lockfile --ignore-scripts.'
   fi
 fi
 echo 'Verify with .agents/skills/verify-schema-forge/SKILL.md (offline first).'
