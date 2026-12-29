@@ -23,7 +23,7 @@
     "test:live": "vitest run --mode live",
     "test:update": "vitest run --update=all",
     "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsrs --noEmit --fast -p tsconfig.json",
+    "typecheck": "tsrs --noEmit -p tsconfig.json",
     "lint": "oxlint src",
     "lint:fix": "oxlint --fix src",
     "format": "oxfmt --write src",
