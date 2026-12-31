@@ -5,18 +5,18 @@ fixture=$(mktemp -d)
 trap 'rm -rf "$fixture"' EXIT
 mkdir -p "$fixture/bin" "$fixture/project"
 printf '{}\n' > "$fixture/project/package.json"
-printf '#!/bin/sh\nprintf "%%s %%s" "$PNPM_CONFIG_NPMRC_AUTH_FILE" "$*" > "$PNPM_CALL"\nexit "${PNPM_EXIT:-0}"\n' > "$fixture/bin/pnpm"
+printf '#!/bin/sh\nprintf "%%s" "$*" > "$PNPM_CALL"\nexit "${PNPM_EXIT:-0}"\n' > "$fixture/bin/pnpm"
 chmod +x "$fixture/bin/pnpm"
 export PATH="$fixture/bin:$PATH" CLAUDE_PROJECT_DIR="$fixture/project" PNPM_CALL="$fixture/call" CI=
 CLAUDE_CODE_REMOTE=false bash "$hook" > "$fixture/out"
 test ! -e "$PNPM_CALL"
 node -e 'if (!require("fs").readFileSync(process.argv[1], "utf8").includes("Dependencies missing")) process.exit(1)' "$fixture/out"
 CLAUDE_CODE_REMOTE=true bash "$hook" > /dev/null
-test "$(cat "$PNPM_CALL")" = '.npmrc install --frozen-lockfile --ignore-scripts'
+test "$(cat "$PNPM_CALL")" = 'install --frozen-lockfile --ignore-scripts'
 rm "$PNPM_CALL"
 mkdir "$fixture/project/node_modules"
 CLAUDE_CODE_REMOTE=true bash "$hook" > /dev/null
-test "$(cat "$PNPM_CALL")" = '.npmrc install --frozen-lockfile --ignore-scripts'
+test "$(cat "$PNPM_CALL")" = 'install --frozen-lockfile --ignore-scripts'
 rm "$PNPM_CALL"
 mkdir "$fixture/project/node_modules/.bin"
 ln -s "$fixture/bin/pnpm" "$fixture/project/node_modules/.bin/oxfmt"
@@ -31,5 +31,5 @@ node -e 'if (!require("fs").readFileSync(process.argv[1], "utf8").includes("NOT 
 rm "$PNPM_CALL"
 ln -s "$fixture/missing" "$fixture/project/node_modules"
 CLAUDE_CODE_REMOTE=true bash "$hook" > /dev/null
-test "$(cat "$PNPM_CALL")" = '.npmrc install --frozen-lockfile --ignore-scripts'
+test "$(cat "$PNPM_CALL")" = 'install --frozen-lockfile --ignore-scripts'
 echo 'session-start self-test passed'

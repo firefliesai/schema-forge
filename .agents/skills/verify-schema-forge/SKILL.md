@@ -10,7 +10,7 @@ Run from the repository root after reading AGENTS.md.
 ## Offline checks
 
 ```bash
-PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile
 bash scripts/agent-check.sh
 pnpm lint
 pnpm format:check

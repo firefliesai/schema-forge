@@ -16,15 +16,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/setup-node-dependencies
         with:
-          node-version-file: .nvmrc
+          cache: 'false'
           registry-url: 'https://registry.npmjs.org'
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-        env:
-          GTP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PNPM_CONFIG_NPMRC_AUTH_FILE: .npmrc
       - name: Run offline tests
         run: pnpm test:offline
       - run: pnpm build
